@@ -7,6 +7,7 @@
         <field name="model">it.ticket</field>
         <field name="arch" type="xml">
             <list string="IT Tickets">
+                <field name="reference"/>
                 <field name="name"/>
                 <field name="requester_id"/>
                 <field name="assigned_to_id"/>
@@ -22,19 +23,57 @@
         <field name="name">it.ticket.form</field>
         <field name="model">it.ticket</field>
         <field name="arch" type="xml">
+
             <form string="IT Ticket">
+
+                <header>
+
+                    <button name="action_start"
+                            type="object"
+                            string="Start"
+                            class="btn-primary"
+                            invisible="state != 'new'"/>
+
+                    <button name="action_resolve"
+                            type="object"
+                            string="Resolve"
+                            class="btn-success"
+                            invisible="state != 'in_progress'"/>
+
+                    <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            class="btn-secondary"
+                            confirm="Are you sure you want to cancel this ticket?"
+                            invisible="state not in ['new', 'in_progress']"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="new,in_progress,resolved,cancelled"
+                           readonly="1"/>
+
+                </header>
+
                 <sheet>
+
+
+                    <div class="oe_title">
+                        <label for="reference"/>
+                        <h1>
+                            <field name="reference" readonly="1"/>
+                        </h1>
+                        <field name="name" placeholder="Enter ticket subject..."/>
+                    </div>
 
                     <group>
                         <group>
-                            <field name="name"/>
                             <field name="requester_id"/>
                             <field name="assigned_to_id"/>
                         </group>
 
                         <group>
                             <field name="priority"/>
-                            <field name="state"/>
+<!--                            <field name="state"/>-->
                             <field name="date"/>
                         </group>
                     </group>

@@ -14,6 +14,7 @@
     'depends': ['base'],
     'data': [
         'security/ir.access.csv',
+        'data/it_ticket_sequence.xml',
         'views/it_ticket_views.xml',
     ],
     'installable': True,
