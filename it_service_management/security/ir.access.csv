@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,operation
+access_it_ticket_user,IT Ticket User,model_it_ticket,base.group_user,crud
+
